@@ -142,4 +142,172 @@ public class DisplayTilePeripheral implements IPeripheral {
         Tile.setDirty();
     }
 
+    @LuaFunction
+    public final float getWidth() {
+        return Tile.data.getWidth();
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setWidth(float width) {
+        Tile.data.setWidth(width);
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final float getHeight() {
+        return Tile.data.getHeight();
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setHeight(float height) {
+        Tile.data.setHeight(height);
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final float getRotation() {
+        return Tile.data.rotation;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setRotation(float rotation) {
+        Tile.data.rotation = rotation;
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final boolean isFlippedX() {
+        return Tile.data.flipX;
+    }
+
+    @LuaFunction
+    public final boolean isFlippedY() {
+        return Tile.data.flipY;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setFlip(boolean x, boolean y) {
+        Tile.data.flipX = x;
+        Tile.data.flipY = y;
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final int getBrightness() {
+        return Tile.data.brightness;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setBrightness(int brightness) {
+        Tile.data.brightness = Math.max(0, Math.min(255, brightness));
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final boolean isLit() {
+        return Tile.data.lit;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setLit(boolean lit) {
+        Tile.data.lit = lit;
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final int getRenderDistance() {
+        return Tile.data.renderDistance;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setRenderDistance(int distance) {
+        Tile.data.renderDistance = distance;
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final boolean getRenderBothSides() {
+        return Tile.data.renderBothSides;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setRenderBothSides(boolean bothSides) {
+        Tile.data.renderBothSides = bothSides;
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final boolean isMuted() {
+        return Tile.data.muted;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setMuted(boolean muted) {
+        Tile.setMute(false, muted);
+    }
+
+    @LuaFunction
+    public final int getVolumeMinDistance() {
+        return Tile.data.minVolumeDistance;
+    }
+
+    @LuaFunction
+    public final int getVolumeMaxDistance() {
+        return Tile.data.maxVolumeDistance;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setVolumeRange(int min, int max) {
+        Tile.data.minVolumeDistance = min;
+        Tile.data.maxVolumeDistance = max;
+        Tile.setDirty();
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void next() {
+        Tile.nextUri(false);
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void previous() {
+        Tile.prevUri(false);
+    }
+
+    @LuaFunction
+    public final java.util.Map<Integer, String> getPlaylist() {
+        java.util.Map<Integer, String> map = new java.util.HashMap<>();
+        for (int i = 0; i < Tile.data.uris.size(); i++) {
+            map.put(i + 1, Tile.data.uris.get(i).toString());
+        }
+        return map;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final boolean addUrl(String url) {
+        URI uri = WaterFrames.createURI(url);
+        if (uri != null) {
+            Tile.data.uris.add(uri);
+            Tile.setDirty();
+            return true;
+        }
+        return false;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void clearPlaylist() {
+        Tile.data.uris.clear();
+        Tile.setDirty();
+    }
+
+    @LuaFunction
+    public final float getProjectionDistance() {
+        return Tile.data.projectionDistance;
+    }
+
+    @LuaFunction(mainThread = true)
+    public final void setProjectionDistance(float distance) {
+        Tile.data.setProjectionDistance(distance);
+        Tile.setDirty();
+    }
+
 }
